@@ -22,20 +22,20 @@ class AdminAttendanceController extends Controller
 
     public function index()
     {
-        $teams = Team::with('members')->orderBy('group_number')->get();
+        $teams = Team::where('status', 'approved')->with(['members', 'members.attendances'])->orderBy('group_number')->get();
         return view('admin.attendance.index', compact('teams'));
     }
 
     public function exportPdf()
     {
-        $teams = Team::with('members')->orderBy('group_number')->get();
+        $teams = Team::where('status', 'approved')->with(['members', 'members.attendances'])->orderBy('group_number')->get();
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('admin.attendance.pdf', compact('teams'));
         return $pdf->download('absensi-jumbara.pdf');
     }
 
     public function exportExcel()
     {
-        $teams = Team::with('members')->orderBy('group_number')->get();
+        $teams = Team::where('status', 'approved')->with(['members', 'members.attendances'])->orderBy('group_number')->get();
         
         $filename = "absensi-jumbara-" . date('Y-m-d') . ".xls";
         

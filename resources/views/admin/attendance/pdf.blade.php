@@ -31,16 +31,23 @@
             </tr>
         </thead>
         <tbody>
-            @php $no = 1; @endphp
+            @php 
+                $no = 1;
+                $todayDate = \Carbon\Carbon::today()->toDateString();
+            @endphp
             @foreach($teams as $team)
                 @foreach($team->members as $member)
+                @php
+                    $attendanceRecord = $member->attendances->where('date', $todayDate)->first();
+                    $status = $attendanceRecord ? ucfirst($attendanceRecord->status) : 'Belum Absen';
+                @endphp
                 <tr>
                     <td>{{ $no++ }}</td>
                     <td>{{ $team->group_number }}</td>
                     <td>{{ $team->school_name }}</td>
                     <td>{{ $member->name }}</td>
                     <td>{{ $member->competition }}</td>
-                    <td>{{ $member->attendance ? 'Hadir' : 'Tidak Hadir' }}</td>
+                    <td>{{ $status }}</td>
                 </tr>
                 @endforeach
             @endforeach
